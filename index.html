@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAV Learning Hub | AI-Infused Social Science Portal — Manoj Kumar Sharma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            davNavy: '#1e3a8a',
+            davNavyDark: '#172554',
+            davAmber: '#d97706',
+            davEmerald: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: REGISTRATION & QUICK DEMO SWITCHER               -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full p-6 sm:p-8 my-auto relative">
+      <button type="button" id="close-auth-modal" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-xl bg-[#1e3a8a] text-amber-300 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#d97706]">DAV Public School • Manpur, Gaya</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Register or Switch Account</h2>
+        </div>
+      </div>
+
+      <!-- 1-Click Instant Demo Switcher -->
+      <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 mb-5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] mb-2">1-Click Instant Workshop / Classroom Demo</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="modal-demo-student" class="py-2 px-3 rounded-lg bg-white hover:bg-blue-50 border border-blue-200 text-[#1e3a8a] text-xs font-bold text-left transition flex items-center justify-between cursor-pointer">
+            <span>Demo Student: Ananya (Class IX)</span>
+            <span>→</span>
+          </button>
+          <button type="button" id="modal-demo-teacher" class="py-2 px-3 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-[#059669] text-xs font-bold text-left transition flex items-center justify-between cursor-pointer">
+            <span>Demo Teacher: Manoj Kr. Sharma</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-5 border border-slate-200">
+        <button type="button" id="tab-btn-student-reg" class="py-2.5 px-4 rounded-lg text-sm font-bold bg-[#1e3a8a] text-white shadow-xs transition cursor-pointer">
+          Student Registration
+        </button>
+        <button type="button" id="tab-btn-teacher-reg" class="py-2.5 px-4 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          Teacher / Mentor
+        </button>
+      </div>
+
+      <!-- STUDENT REGISTRATION FORM -->
+      <form id="student-reg-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Student Full Name *</label>
+            <input id="stu-reg-name" type="text" required placeholder="e.g., Riya Kumari" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Class (2026–27 Session) *</label>
+            <select id="stu-reg-class" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none">
+              <option value="Class IX">Class IX (New NCERT Part 1 & 2)</option>
+              <option value="Class X">Class X (CBSE Board)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Section & Roll No. *</label>
+            <input id="stu-reg-roll" type="text" required placeholder="e.g., Sec-A, Roll 18" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Social Science Teacher *</label>
+            <select id="stu-reg-teacher" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Themes / Subjects Enrolled *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="stu-sub" value="History" checked class="rounded text-[#1e3a8a]" /> History & Civilization
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="stu-sub" value="Geography" checked class="rounded text-[#1e3a8a]" /> Geography & Earth
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="stu-sub" value="Political Science" checked class="rounded text-[#1e3a8a]" /> Political Science
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="stu-sub" value="Economics" checked class="rounded text-[#1e3a8a]" /> Economics & Finance
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm shadow-md transition cursor-pointer">
+          Complete Student Registration
+        </button>
+      </form>
+
+      <!-- TEACHER REGISTRATION FORM -->
+      <form id="teacher-reg-form" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Teacher Full Name *</label>
+            <input id="tch-reg-name" type="text" required value="Manoj Kumar Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">School / Designation *</label>
+            <input id="tch-reg-school" type="text" required value="Teacher, DAV Public School, Manpur" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Live Availability Status *</label>
+            <select id="tch-reg-status" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:ring-2 focus:ring-[#059669] focus:outline-none">
+              <option value="Online - Available for Live Doubt">Online - Available for Live Doubt</option>
+              <option value="Busy">Busy</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Classes Taught</label>
+            <div class="flex items-center gap-4 pt-2">
+              <label class="flex items-center gap-1.5 text-xs font-semibold">
+                <input type="checkbox" name="tch-cls" value="Class IX" checked /> Class IX
+              </label>
+              <label class="flex items-center gap-1.5 text-xs font-semibold">
+                <input type="checkbox" name="tch-cls" value="Class X" checked /> Class X
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Subjects / Themes Taught *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="tch-sub" value="History" checked /> History
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="tch-sub" value="Geography" checked /> Geography
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="tch-sub" value="Political Science" checked /> Political Science
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" name="tch-sub" value="Economics" checked /> Economics
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+          Register as Faculty Mentor
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: CLOUD & GEMINI AI SETTINGS (ZERO-NOTEPAD SETUP)  -->
+  <!-- ========================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full p-6 sm:p-8 my-auto relative">
+      <button type="button" id="close-settings-modal" aria-label="Close settings" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">AI Fusion & Multi-Device Cloud Sync</span>
+        <h2 class="text-xl font-extrabold text-slate-900">Gemini AI & Firebase Settings</h2>
+        <p class="text-xs text-slate-500 mt-1">
+          The built-in <strong>NCERT Smart AI Engine</strong> works immediately out of the box. Optionally paste your Google Gemini API key for live generative answers or Firebase keys for multi-device sync.
+        </p>
+      </div>
+
+      <form id="cloud-settings-form" class="space-y-4">
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5">
+          <label class="block text-xs font-extrabold text-[#1e3a8a] mb-1">Google Gemini API Key (Live `gemini-3-flash-preview` Fusion)</label>
+          <input id="cfg-gemini-key" type="password" placeholder="AIzaSy... (Optional — leave blank to use built-in NCERT AI)" class="w-full rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+          <p class="text-[11px] text-slate-600 mt-1">Powers live Socratic hints, dynamic CBSE quizzes, teacher marking-scheme polishing, and Live Room AI assist.</p>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-slate-700">Optional: Paste Firebase Config Snippet (Multi-Device Sync)</label>
+            <button type="button" id="parse-snippet-btn" class="text-[11px] font-bold text-[#1e3a8a] hover:underline cursor-pointer">Auto-Fill Fields ↓</button>
+          </div>
+          <textarea id="cfg-raw-snippet" rows="2" placeholder='Paste const firebaseConfig = { apiKey: "...", projectId: "...", ... }; from Firebase Console' class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Firebase apiKey</label>
+            <input id="cfg-api-key" type="text" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Firebase authDomain</label>
+            <input id="cfg-auth-domain" type="text" placeholder="your-app.firebaseapp.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Firebase projectId</label>
+            <input id="cfg-project-id" type="text" placeholder="your-project-id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Firebase appId</label>
+            <input id="cfg-app-id" type="text" placeholder="1:12345:web:abcdef" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            Save AI & Cloud Settings
+          </button>
+          <button type="button" id="reset-local-mode-btn" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+            Reset to Built-In Mode
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION HEADER                                     -->
+  <!-- ========================================================= -->
+  <header class="bg-[#1e3a8a] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Brand Identity & Live AI + Connection Status Pill -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">DAV Learning Hub</h1>
+                <span id="connection-mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="connection-mode-text">Ready (Local + AI Active)</span>
+                </span>
+              </div>
+              <p class="text-xs text-blue-100">Manoj Kumar Sharma • Teacher, DAV Public School, Manpur • CBSE 2026–27 Class IX & X</p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Actions -->
+          <div class="flex items-center gap-1.5 xl:hidden">
+            <button type="button" id="open-settings-mobile" aria-label="AI and Cloud Settings" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+              ⚙️
+            </button>
+            <button type="button" id="open-auth-mobile" class="px-3 py-1.5 rounded-xl bg-[#d97706] text-white text-xs font-bold cursor-pointer">
+              Register / Switch
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs & Account Switcher -->
+        <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2">
+          <nav class="flex items-center bg-[#172554] p-1 rounded-xl border border-white/10 overflow-x-auto max-w-full" aria-label="Main Tabs">
+            <button type="button" data-tab="student-portal" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#1e3a8a] shadow-xs whitespace-nowrap transition cursor-pointer">
+              Ask AI & Teacher
+            </button>
+            <button type="button" data-tab="ai-study-lab" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-amber-200 hover:text-white whitespace-nowrap transition flex items-center gap-1 cursor-pointer">
+              <span>✨ AI Study Lab</span>
+            </button>
+            <button type="button" data-tab="faculty-directory" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:text-white whitespace-nowrap transition cursor-pointer">
+              Faculty
+            </button>
+            <button type="button" data-tab="live-room" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:text-white whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
+              <span>Live Room</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </button>
+            <button type="button" data-tab="teacher-desk" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:text-white whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
+              <span>Teacher Desk</span>
+              <span id="nav-pending-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#d97706] text-white">0</span>
+            </button>
+            <button type="button" data-tab="knowledge-archive" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:text-white whitespace-nowrap transition cursor-pointer">
+              Archive
+            </button>
+          </nav>
+
+          <!-- Desktop Role Quick-Switch & Account Controls -->
+          <div class="hidden xl:flex items-center gap-2 pl-2 border-l border-white/15">
+            <div class="text-right">
+              <p id="header-active-name" class="text-xs font-bold text-white leading-tight">Ananya Verma (IX-A)</p>
+              <p id="header-active-role" class="text-[11px] text-amber-300 font-medium leading-tight">Student • Class IX (2026–27)</p>
+            </div>
+            <div class="flex items-center bg-white/10 rounded-xl p-0.5 border border-white/15">
+              <button type="button" id="quick-switch-student" title="Switch to Demo Student" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-[#1e3a8a] transition cursor-pointer">Student</button>
+              <button type="button" id="quick-switch-teacher" title="Switch to Manoj Kumar Sharma (Teacher)" class="px-2 py-1 rounded-lg text-[11px] font-bold text-blue-100 hover:text-white transition cursor-pointer">Teacher</button>
+            </div>
+            <button type="button" id="open-auth-desktop" class="px-2.5 py-1.5 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              Register
+            </button>
+            <button type="button" id="open-settings-desktop" title="AI & Cloud Settings" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15 transition cursor-pointer">
+              ⚙️ Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN WORKSPACE CONTAINER                                  -->
+  <!-- ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: AI HINT-FIRST DOUBT SOLVER (STUDENT PORTAL)      -->
+    <!-- ======================================================= -->
+    <section id="panel-student-portal" class="workspace-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Submit Doubt Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d97706]">Socratic AI + Teacher Fusion</span>
+              <h2 class="text-lg font-extrabold text-slate-900">Ask a Social Science Doubt</h2>
+            </div>
+            <span id="ai-engine-badge" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+              ✨ NCERT AI Active
+            </span>
+          </div>
+
+          <form id="doubt-form" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Class (2026–27 Syllabus)</label>
+                <select id="form-class" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none">
+                  <option value="Class IX">Class IX (New NCERT Part 1 & 2)</option>
+                  <option value="Class X">Class X (CBSE Board)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Subject / Domain</label>
+                <select id="form-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NCERT Chapter / Integrated Theme</label>
+              <select id="form-chapter" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">CBSE Question Type</label>
+                <select id="form-qtype" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none">
+                  <option value="3-Mark Short Answer">3-Mark Short Answer</option>
+                  <option value="5-Mark Long Answer">5-Mark Long Answer</option>
+                  <option value="1-Mark Competency / Assertion-Reason">1-Mark Competency / Assertion-Reason</option>
+                  <option value="Map Pointing">Map Pointing</option>
+                  <option value="Case-Based Question">Case-Based Question</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Assign to Teacher</label>
+                <select id="form-teacher" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold bg-white focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Your Question / Concept Confusion *</label>
+              <textarea id="form-question" rows="3" required placeholder="e.g., How does demand and supply determine the equilibrium price in 'The Price Puzzle'?" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">What I Have Already Tried *</label>
+              <input id="form-attempt" type="text" required placeholder="e.g., I read about buyers wanting lower prices and sellers wanting higher prices..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Optional: Describe Diagram, Map, or Textbook Figure</label>
+              <input id="form-diagram" type="text" placeholder="e.g., Demand-supply curve intersection diagram on NCERT page 42" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+            </div>
+
+            <button type="submit" id="submit-doubt-btn" class="w-full py-3 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>✨ Ask AI & Submit to Teacher</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Student Doubt Feed -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Class IX & X AI + Teacher Doubt Feed</h2>
+              <p class="text-xs text-slate-500">Step 1 shows a Socratic NCERT hint first; toggle Step 2 to check your board-ready draft.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="student-filter-class" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-slate-50">
+                <option value="All">Class IX & X</option>
+                <option value="Class IX">Class IX (2026–27)</option>
+                <option value="Class X">Class X</option>
+              </select>
+              <select id="student-filter-subject" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-slate-50">
+                <option value="All">All Domains</option>
+                <option value="Foundation">Foundation Theme</option>
+                <option value="History">History</option>
+                <option value="Geography">Geography</option>
+                <option value="Political Science">Political Science</option>
+                <option value="Economics">Economics</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="student-feed-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: AI STUDY LAB (COMPETENCY QUIZ & CASE GENERATOR)  -->
+    <!-- ======================================================= -->
+    <section id="panel-ai-study-lab" class="workspace-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-indigo-200 shadow-xs p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">NCF-SE 2023 & CBSE Competency Practice</span>
+            <h2 class="text-xl font-extrabold text-slate-900">✨ AI Doubt-to-Practice Quiz & Case-Study Generator</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select any Class IX (2026–27 Part 1 & 2) or Class X chapter to generate 3 Competency MCQs + 1 Case-Based Question.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 w-full lg:w-auto">
+            <select id="lab-class" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50">
+              <option value="Class IX">Class IX (2026–27)</option>
+              <option value="Class X">Class X</option>
+            </select>
+            <select id="lab-subject" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
+            <select id="lab-chapter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold bg-slate-50 sm:max-w-[240px]"></select>
+            <button type="button" id="generate-quiz-btn" class="py-2 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer whitespace-nowrap">
+              ✨ Generate 3 MCQs + 1 Case
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-workspace" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+          <p class="text-sm font-bold text-slate-800">Ready to test your NCERT conceptual mastery?</p>
+          <p class="text-xs text-slate-500 max-w-lg mx-auto">Choose a theme/chapter above and click <strong>"✨ Generate 3 MCQs + 1 Case"</strong> for instant self-checking competency questions with NCERT explanations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: FACULTY DIRECTORY                                -->
+    <!-- ======================================================= -->
+    <section id="panel-faculty-directory" class="workspace-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#059669]">Registered Educators</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Social Science Faculty Directory</h2>
+          <p class="text-xs text-slate-500">Assign an async doubt or enter the Live Doubt Room with an available teacher.</p>
+        </div>
+        <button type="button" id="add-colleague-btn" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+          + Register New Teacher
+        </button>
+      </div>
+
+      <div id="faculty-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: LIVE DOUBT ROOM WITH AI CO-PILOT                 -->
+    <!-- ======================================================= -->
+    <section id="panel-live-room" class="workspace-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Shared CBSE Map & Key Dates Whiteboard -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#d97706]">Pinned Revision Board</span>
+            <h2 class="text-base font-extrabold text-slate-900">CBSE Map & Key Dates Whiteboard</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Teachers or students can pin dates, articles, or map points here.</p>
+          </div>
+
+          <textarea id="whiteboard-textarea" rows="8" class="w-full rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-[#d97706] focus:outline-none"></textarea>
+
+          <button type="button" id="save-whiteboard-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+            Update Shared Whiteboard
+          </button>
+
+          <div class="border-t border-slate-200 pt-4">
+            <p class="text-xs font-bold text-slate-800 mb-2">Need Audio / Map Screen-Share?</p>
+            <a href="https://meet.jit.si/DAVLearningHub-Manpur-SST" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition">
+              <span>Launch Live Video / Screen-Share Room ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Discussion Stream -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="bg-[#1e3a8a] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h3 class="text-base font-extrabold">Class IX & X Live Social Science Doubt Room</h3>
+              </div>
+              <p class="text-xs text-blue-200">Host: Manoj Kumar Sharma • Real-time discussion with AI Teaching Assistant</p>
+            </div>
+            <button type="button" id="chat-ai-copilot-btn" class="px-3.5 py-2 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              🤖 Ask AI Co-Pilot in Chat
+            </button>
+          </div>
+
+          <div id="live-chat-messages" class="p-5 space-y-3 h-[380px] overflow-y-auto bg-slate-50/70"></div>
+
+          <form id="live-chat-form" class="p-3.5 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input id="live-chat-input" type="text" required placeholder="Ask a live question or share an NCERT explanation..." class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm transition cursor-pointer">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 5: TEACHER DESK (AI CO-PILOT & VERIFICATION)        -->
+    <!-- ======================================================= -->
+    <section id="panel-teacher-desk" class="workspace-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a]">Faculty Co-Pilot & Verification Desk</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Teacher Desk — Manoj Kumar Sharma</h2>
+            <p class="text-xs text-slate-500">Use 1-click AI Co-Pilot buttons to polish answers to CBSE marking schemes or simplify for weak learners before verifying.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <label for="desk-status-select" class="text-xs font-bold text-slate-700">Live Faculty Status:</label>
+            <select id="desk-status-select" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white text-slate-800 focus:ring-2 focus:ring-[#059669]">
+              <option value="Online - Available for Live Doubt">Online - Available for Live Doubt</option>
+              <option value="Busy">Busy</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Metrics & Filter Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">Total Doubts: <strong id="stat-total">0</strong></span>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-[#d97706] border border-amber-200">Needs Verification: <strong id="stat-pending">0</strong></span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#059669] border border-emerald-200">Verified: <strong id="stat-verified">0</strong></span>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-desk-filter="All" class="desk-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-[#1e3a8a] shadow-2xs cursor-pointer">All Doubts</button>
+            <button type="button" data-desk-filter="Pending" class="desk-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Needs Verification</button>
+            <button type="button" data-desk-filter="Verified" class="desk-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Teacher Verified</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="teacher-desk-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 6: KNOWLEDGE ARCHIVE                                -->
+    <!-- ======================================================= -->
+    <section id="panel-knowledge-archive" class="workspace-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#059669]">Board Revision Bank</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Teacher-Verified Knowledge Archive</h2>
+          <p class="text-xs text-slate-500">All certified Class IX (2026–27) & Class X Social Science answers approved by faculty.</p>
+        </div>
+        <input id="archive-search" type="search" placeholder="Search theme, Poona Pact, Price Puzzle, Authority..." class="w-full md:w-80 rounded-xl border border-slate-300 px-4 py-2 text-sm focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none" />
+      </div>
+
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-slate-800">DAV Learning Hub</strong> • Manoj Kumar Sharma, Teacher, DAV Public School, Manpur</p>
+      <p>CBSE 2026–27 Class IX (Part 1 & 2) & Class X Social Science • AI-Infused Doubt & Competency Portal</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE APPLICATION LOGIC: 2026-27 NCERT + AI FUSION     -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. CBSE 2026-27 NCERT SYLLABUS (CLASS IX PART 1 & 2 + X)
+    // =========================================================
+    const NCERT_CHAPTERS = {
+      "Class IX": {
+        "Foundation": [
+          "Theme 1: Understanding Social Science (Part 1 — Foundation)"
+        ],
+        "History": [
+          "Theme 2: Early Humans and Beginning of Civilisation (Part 1)",
+          "Theme 3: State and Society (up to 1000 CE) (Part 1)",
+          "Theme 4: Resistance and Resilience (1000 CE–1700 CE) (Part 2)",
+          "Theme 5: India and the World-I (1900 BCE–1200 CE) (Part 2)"
+        ],
+        "Geography": [
+          "Theme 6: Shaping of the Earth's Surface (Part 1)",
+          "Theme 7: Atmosphere and Climate (Part 1)",
+          "Theme 8: Oceans and Life (Part 2)",
+          "Theme 9: Life on Earth (Part 2)"
+        ],
+        "Political Science": [
+          "Theme 10: Democracy (Part 1)",
+          "Theme 11: Elections (Part 1)",
+          "Theme 12: Authority (Part 2)"
+        ],
+        "Economics": [
+          "Theme 13: Building Blocks in Economics (Part 1)",
+          "Theme 14: The Price Puzzle: What Drives the Market (Part 1)",
+          "Theme 15: From Ideas to Startups (Part 2)",
+          "Theme 16: Smart Ways to Manage Your Finances (Part 2)"
+        ]
+      },
+      "Class X": {
+        "History": [
+          "Ch 1: The Rise of Nationalism in Europe",
+          "Ch 2: Nationalism in India",
+          "Ch 3: The Making of a Global World",
+          "Ch 4: The Age of Industrialisation",
+          "Ch 5: Print Culture and the Modern World"
+        ],
+        "Geography": [
+          "Ch 1: Resources and Development",
+          "Ch 2: Forest and Wildlife Resources",
+          "Ch 3: Water Resources",
+          "Ch 4: Agriculture",
+          "Ch 5: Minerals and Energy Resources",
+          "Ch 6: Manufacturing Industries",
+          "Ch 7: Lifelines of National Economy (Map Work)"
+        ],
+        "Political Science": [
+          "Ch 1: Power-sharing",
+          "Ch 2: Federalism",
+          "Ch 3: Gender, Religion and Caste",
+          "Ch 4: Political Parties",
+          "Ch 5: Outcomes of Democracy"
+        ],
+        "Economics": [
+          "Ch 1: Development",
+          "Ch 2: Sectors of the Indian Economy",
+          "Ch 3: Money and Credit",
+          "Ch 4: Globalisation and the Indian Economy"
+        ]
+      }
+    };
+
+    // =========================================================
+    // 2. STORAGE KEYS & REALISTIC 2026-27 PRE-SEEDED DATA
+    // =========================================================
+    const LS_KEYS = {
+      ACTIVE_USER: "dav_hub_active_user_v3",
+      TEACHERS: "dav_hub_teachers_v3",
+      DOUBTS: "dav_hub_doubts_v3",
+      MESSAGES: "dav_hub_messages_v3",
+      WHITEBOARD: "dav_hub_whiteboard_v3",
+      CLOUD_CFG: "dav_hub_cloud_cfg_v3"
+    };
+
+    const DEFAULT_TEACHERS = [
+      {
+        id: "manoj-kumar-sharma",
+        name: "Manoj Kumar Sharma",
+        school: "Teacher, DAV Public School, Manpur",
+        subjects: ["Foundation", "History", "Geography", "Political Science", "Economics"],
+        classes: ["Class IX", "Class X"],
+        status: "Online - Available for Live Doubt"
+      }
+    ];
+
+    const DEFAULT_DOUBTS = [
+      {
+        id: "doubt-2026-ix-1",
+        studentName: "Ananya Verma (Class IX-A)",
+        studentClass: "Class IX",
+        subject: "Economics",
+        chapter: "Theme 14: The Price Puzzle: What Drives the Market (Part 1)",
+        questionType: "3-Mark Short Answer",
+        targetTeacher: "Manoj Kumar Sharma",
+        question: "How does a sudden drop in monsoon rainfall affect the equilibrium market price of vegetables?",
+        studentAttempt: "I think supply decreases when crops fail, so buyers compete and prices go up.",
+        diagramNote: "Supply curve leftward shift diagram",
+        keyTerms: "Equilibrium Price, Supply Contraction, Excess Demand, Market Clearing",
+        aiHint: "Trace two steps from NCERT Theme 14 ('The Price Puzzle'): first identify which curve shifts when harvest falls (supply vs. demand), and then explain what happens when quantity demanded exceeds quantity supplied at the old price.",
+        aiDraftAnswer: "• Leftward Shift in Supply: Poor monsoon reduces vegetable harvest, decreasing market supply at every price level.\n• Excess Demand at Old Price: With fewer vegetables available, buyers compete for limited stock, creating a temporary shortage.\n• New Higher Equilibrium Price: Sellers raise prices until quantity demanded matches the lower supply at a new, higher equilibrium price.",
+        teacherRemark: "Excellent intuition, Ananya! In your exam answer, explicitly mention 'Excess Demand' and draw a small leftward shift of the supply curve for full 3 marks.",
+        status: "Teacher Verified",
+        verifiedBy: "Manoj Kumar Sharma",
+        createdAt: Date.now() - 5400000
+      },
+      {
+        id: "doubt-2026-ix-2",
+        studentName: "Rohan Raj (Class IX-B)",
+        studentClass: "Class IX",
+        subject: "History",
+        chapter: "Theme 2: Early Humans and Beginning of Civilisation (Part 1)",
+        questionType: "5-Mark Long Answer",
+        targetTeacher: "Manoj Kumar Sharma",
+        question: "How did the shift from hunting-gathering to settled agriculture transform early human societies?",
+        studentAttempt: "People started growing wheat and barley near river valleys and built permanent mud-brick houses.",
+        diagramNote: "",
+        keyTerms: "Domestication, Food Surplus, Sedentary Settlements, Specialization of Labour",
+        aiHint: "Connect 'food surplus' from farming to three major social changes in Theme 2: permanent villages, non-farming crafts (pottery/metallurgy), and early rules/governance.",
+        aiDraftAnswer: "• Permanent Settlements: Reliable crop cultivation and animal domestication ended constant migration, leading to permanent villages near fertile river valleys.\n• Food Surplus & Population Growth: Agricultural surplus supported larger populations and protected communities against seasonal hunger.\n• Division of Labour & Trade: Freed from daily food gathering, some people specialized in pottery, weaving, tool-making, and barter trade, laying the foundation for towns.",
+        teacherRemark: "",
+        status: "Needs Verification",
+        verifiedBy: "",
+        createdAt: Date.now() - 2400000
+      },
+      {
+        id: "doubt-2026-ix-3",
+        studentName: "Suhani Kumari (Class IX-A)",
+        studentClass: "Class IX",
+        subject: "Political Science",
+        chapter: "Theme 12: Authority (Part 2)",
+        questionType: "3-Mark Short Answer",
+        targetTeacher: "Manoj Kumar Sharma",
+        question: "What is the difference between raw power and legitimate authority in a democratic society?",
+        studentAttempt: "Power can force someone to obey, whereas authority comes from rules or constitution.",
+        diagramNote: "",
+        keyTerms: "Legitimacy, Rule of Law, Consent of the Governed, Constitutional Mandate",
+        aiHint: "Focus on the concept of 'legitimacy' in Theme 12: why do citizens voluntarily accept a traffic officer's or elected government's instructions compared to coercion?",
+        aiDraftAnswer: "• Basis of Obedience: Power relies on force, coercion, or fear to compel obedience, whereas legitimate authority is accepted willingly because it is rightful and lawful.\n• Source of Legitimacy: In a democracy, authority flows from the Constitution, free elections, and the consent of citizens.\n• Accountability: Legitimate authority is bounded by the rule of law and remains accountable to the people, unlike arbitrary power.",
+        teacherRemark: "Great distinction! Always include the keyword 'Legitimacy' and 'Consent of the Governed'.",
+        status: "Teacher Verified",
+        verifiedBy: "Manoj Kumar Sharma",
+        createdAt: Date.now() - 8200000
+      },
+      {
+        id: "doubt-2026-x-1",
+        studentName: "Aarav Kumar (Class X-A)",
+        studentClass: "Class X",
+        subject: "History",
+        chapter: "Ch 2: Nationalism in India",
+        questionType: "5-Mark Long Answer",
+        targetTeacher: "Manoj Kumar Sharma",
+        question: "Explain the significance of the Poona Pact of September 1932 in resolving differences between Mahatma Gandhi and Dr. B.R. Ambedkar.",
+        studentAttempt: "Ambedkar wanted separate electorates for Dalits at the Second Round Table Conference, which Gandhiji opposed.",
+        diagramNote: "",
+        keyTerms: "Depressed Classes Association, Separate Electorates, Poona Pact (1932), Reserved Seats",
+        aiHint: "Recall why Mahatma Gandhi began a fast unto death in Yerwada Jail and how the compromise balanced Dalit political representation with national unity.",
+        aiDraftAnswer: "• Background Conflict: Dr. B.R. Ambedkar demanded separate electorates for Dalits at the Second Round Table Conference (1931), which Gandhiji feared would slow their social integration.\n• Fast Unto Death: When the British government conceded Ambedkar's demand, Gandhiji began a fast unto death.\n• Terms of the Poona Pact (Sept 1932): Ambedkar accepted joint electorates in exchange for reserved seats for Depressed Classes in provincial and central legislative councils.",
+        teacherRemark: "Board Tip: Highlight 'September 1932' and 'Reserved Seats voted by general electorate' for full 5 marks.",
+        status: "Teacher Verified",
+        verifiedBy: "Manoj Kumar Sharma",
+        createdAt: Date.now() - 10800000
+      }
+    ];
+
+    const DEFAULT_MESSAGES = [
+      {
+        id: "msg-1",
+        senderName: "Manoj Kumar Sharma",
+        senderRole: "Teacher",
+        text: "Welcome to DAV Learning Hub! Whether you are revising the new 2026–27 Class IX themes (Part 1 & 2) or preparing for Class X Boards, ask your doubts here or click '🤖 Ask AI Co-Pilot in Chat' for instant NCERT hints.",
+        createdAt: Date.now() - 3600000
+      },
+      {
+        id: "msg-2",
+        senderName: "Ananya Verma (Class IX-A)",
+        senderRole: "Student",
+        text: "Good evening Sir! In Class IX Theme 1 ('Understanding Social Science'), how do History, Geography, Civics, and Economics connect when we study a flood in Bihar?",
+        createdAt: Date.now() - 900000
+      }
+    ];
+
+    const DEFAULT_WHITEBOARD = `📌 CBSE 2026–27 Quick Revision Board:
+• Class IX (Theme 1): Interdisciplinary lens = Geography (river basin/monsoon) + History (past flood patterns) + Civics (disaster governance) + Economics (crop/livelihood impact).
+• Class IX (Theme 14): Excess Demand → Price rises; Excess Supply → Price falls.
+• Class X History Map: Champaran (1917), Kheda (1917), Ahmedabad (1918), Amritsar (1919), Dandi (1930).`;
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & DUAL-MODE PERSISTENCE ENGINE
+    // =========================================================
+    let isCloudMode = false;
+    let db = null;
+    let cloudAppId = "dav-learning-hub-manpur";
+
+    let activeUser = JSON.parse(localStorage.getItem(LS_KEYS.ACTIVE_USER) || "null") || {
+      name: "Ananya Verma",
+      role: "Student",
+      studentClass: "Class IX",
+      rollSection: "Sec-A, Roll 07",
+      preferredTeacher: "Manoj Kumar Sharma",
+      subjects: ["History", "Geography", "Political Science", "Economics"]
+    };
+
+    let teachers = loadLocalArray(LS_KEYS.TEACHERS, DEFAULT_TEACHERS);
+    let doubts = loadLocalArray(LS_KEYS.DOUBTS, DEFAULT_DOUBTS);
+    let messages = loadLocalArray(LS_KEYS.MESSAGES, DEFAULT_MESSAGES);
+    let whiteboardText = localStorage.getItem(LS_KEYS.WHITEBOARD) || DEFAULT_WHITEBOARD;
+    let deskFilter = "All";
+
+    function loadLocalArray(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return [...fallback];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...fallback];
+      } catch {
+        return [...fallback];
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(LS_KEYS.ACTIVE_USER, JSON.stringify(activeUser));
+      localStorage.setItem(LS_KEYS.TEACHERS, JSON.stringify(teachers));
+      localStorage.setItem(LS_KEYS.DOUBTS, JSON.stringify(doubts));
+      localStorage.setItem(LS_KEYS.MESSAGES, JSON.stringify(messages));
+      localStorage.setItem(LS_KEYS.WHITEBOARD, whiteboardText);
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (isCloudMode) return;
+      if (e.key === LS_KEYS.TEACHERS) teachers = loadLocalArray(LS_KEYS.TEACHERS, DEFAULT_TEACHERS);
+      if (e.key === LS_KEYS.DOUBTS) doubts = loadLocalArray(LS_KEYS.DOUBTS, DEFAULT_DOUBTS);
+      if (e.key === LS_KEYS.MESSAGES) messages = loadLocalArray(LS_KEYS.MESSAGES, DEFAULT_MESSAGES);
+      if (e.key === LS_KEYS.WHITEBOARD) whiteboardText = localStorage.getItem(LS_KEYS.WHITEBOARD) || DEFAULT_WHITEBOARD;
+      renderAllViews();
+    });
+
+    // =========================================================
+    // 4. OPTIONAL CLOUD SYNC (FIREBASE)
+    // =========================================================
+    function getSavedCloudConfig() {
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const envCfg = JSON.parse(__firebase_config);
+          if (envCfg && envCfg.apiKey && envCfg.projectId) return envCfg;
+        } catch {}
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_KEYS.CLOUD_CFG) || "null");
+        if (saved && saved.apiKey && saved.projectId) return saved;
+      } catch {}
+      return null;
+    }
+
+    async function tryConnectCloudSync() {
+      const cfg = getSavedCloudConfig();
+      updateAIEngineBadge();
+      if (!cfg) {
+        setConnectionModeUI(false);
+        return;
+      }
+
+      try {
+        const app = initializeApp(cfg, "dav-cloud-" + Date.now());
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __app_id !== "undefined" && __app_id) cloudAppId = __app_id;
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        isCloudMode = true;
+        setConnectionModeUI(true);
+
+        onSnapshot(
+          collection(db, "artifacts", cloudAppId, "public", "data", "teachers"),
+          (snap) => {
+            if (!snap.empty) {
+              teachers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              renderAllViews();
+            }
+          },
+          () => fallbackToLocalMode("Cloud permissions restricted; running in Local + AI Mode.")
+        );
+
+        onSnapshot(
+          collection(db, "artifacts", cloudAppId, "public", "data", "doubts"),
+          (snap) => {
+            if (!snap.empty) {
+              doubts = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              renderAllViews();
+            }
+          },
+          () => {}
+        );
+
+        onSnapshot(
+          collection(db, "artifacts", cloudAppId, "public", "data", "live_messages"),
+          (snap) => {
+            if (!snap.empty) {
+              messages = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              renderLiveMessages();
+            }
+          },
+          () => {}
+        );
+
+        showToast("Connected to Firebase Cloud Sync (Multi-Device)!", "success");
+      } catch {
+        fallbackToLocalMode("Could not reach Firebase; running smoothly in Local + AI Mode.");
+      }
+    }
+
+    function fallbackToLocalMode(msg) {
+      isCloudMode = false;
+      db = null;
+      setConnectionModeUI(false);
+      if (msg) showToast(msg, "warning");
+    }
+
+    function setConnectionModeUI(cloudActive) {
+      const badge = document.getElementById("connection-mode-badge");
+      const text = document.getElementById("connection-mode-text");
+      if (cloudActive) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/25 text-sky-200 border border-sky-300/40";
+        badge.querySelector("span").className = "w-2 h-2 rounded-full bg-sky-300 animate-pulse";
+        text.textContent = "Cloud Sync + AI Live";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+        badge.querySelector("span").className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = "Ready (Local + AI Active)";
+      }
+    }
+
+    function updateAIEngineBadge() {
+      const saved = JSON.parse(localStorage.getItem(LS_KEYS.CLOUD_CFG) || "null");
+      const badge = document.getElementById("ai-engine-badge");
+      badge.textContent = saved?.geminiKey ? "✨ Gemini Live AI Active" : "✨ NCERT AI Active";
+    }
+
+    // =========================================================
+    // 5. CORE GEMINI API + SMART PEDAGOGICAL AI FALLBACK ENGINE
+    // =========================================================
+    async function callGeminiAPI(promptText, systemInstruction) {
+      const savedCfg = JSON.parse(localStorage.getItem(LS_KEYS.CLOUD_CFG) || "null");
+      const apiKey = savedCfg?.geminiKey || "";
+      if (!apiKey) return null;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] }
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } catch {
+        return null;
+      }
+    }
+
+    // 5A. AI Hint-First Doubt Generator
+    async function generatePedagogicalResponse({ studentClass, subject, chapter, questionType, question, studentAttempt, diagramNote }) {
+      const sysPrompt = `You are the DAV Learning Hub NCERT Social Science Tutor for CBSE 2026-27 Class IX (Understanding Society: India and Beyond - Part 1 & 2) and Class X.
+Return plain text with three exact labeled sections:
+HINT: (2 guiding Socratic sentences pointing to NCERT concepts without giving away the complete answer)
+TERMS: (4 comma-separated NCERT key terms/concepts from this chapter)
+ANSWER: (3 to 4 crisp bullet points aligned with CBSE ${questionType} marking scheme).`;
+
+      const userPrompt = `Class: ${studentClass}\nDomain: ${subject}\nChapter/Theme: ${chapter}\nType: ${questionType}\nQuestion: ${question}\nStudent Attempt: ${studentAttempt}\nDiagram/Figure Note: ${diagramNote || "None"}`;
+      const liveText = await callGeminiAPI(userPrompt, sysPrompt);
+
+      if (liveText && liveText.includes("HINT:") && liveText.includes("ANSWER:")) {
+        const afterHint = liveText.split("HINT:")[1];
+        const [hintPart, restAfterTerms] = afterHint.includes("TERMS:")
+          ? afterHint.split("TERMS:")
+          : [afterHint.split("ANSWER:")[0], ""];
+        const [termsPart, answerPart] = restAfterTerms
+          ? restAfterTerms.split("ANSWER:")
+          : ["NCERT Concept, Core Cause, Board Application", afterHint.split("ANSWER:")[1]];
+
+        return {
+          aiHint: hintPart.trim(),
+          keyTerms: (termsPart || "").trim(),
+          aiDraftAnswer: (answerPart || "").trim()
+        };
+      }
+
+      // Deterministic 2026-27 NCERT Theme-Aware Pedagogical Engine
+      const textBlob = `${chapter} ${question}`.toLowerCase();
+
+      if (textBlob.includes("understanding social science") || textBlob.includes("theme 1")) {
+        return {
+          aiHint: "Think about how Theme 1 ('Understanding Social Science') combines four lenses—History (past continuity), Geography (space & environment), Political Science (rules & governance), and Economics (livelihoods & resources)—to explain any real-world event.",
+          keyTerms: "Interdisciplinary Lens, Continuity & Change, Spatial Interaction, Civic Governance",
+          aiDraftAnswer: "• Integrated Approach: Social Science studies human society holistically rather than in isolated silos.\n• Four Complementary Lenses: History traces origins over time; Geography examines physical surroundings; Political Science analyses power and laws; Economics studies resource allocation.\n• Real-World Application: Understanding challenges like floods, migration, or urban growth requires combining all four perspectives."
+        };
+      }
+      if (textBlob.includes("early humans") || textBlob.includes("civilisation") || textBlob.includes("theme 2")) {
+        return {
+          aiHint: "Connect the transition from Paleolithic foraging to Neolithic farming in Theme 2 with 'food surplus'—ask yourself what became possible once families did not spend every waking hour searching for food.",
+          keyTerms: "Domestication, Agricultural Surplus, Sedentary Villages, Craft Specialization",
+          aiDraftAnswer: "• Shift to Food Production: Domestication of plants and animals enabled settled life near fertile river valleys.\n• Surplus & Population Growth: Reliable harvests created food surplus, supporting larger permanent settlements.\n• Specialization & Early Towns: Surplus freed people to pursue pottery, metallurgy, trade, and early civic organization."
+        };
+      }
+      if (textBlob.includes("state and society") || textBlob.includes("resistance and resilience") || textBlob.includes("india and the world")) {
+        return {
+          aiHint: "Examine how political administration, agrarian taxation, and cultural/trade networks shaped Indian kingdoms and their resilience between 1000 BCE and 1700 CE.",
+          keyTerms: "Agrarian Revenue, Maritime Trade Networks, Regional Resilience, Cultural Synthesis",
+          aiDraftAnswer: "• Administrative & Economic Base: Rulers organized land revenue systems, irrigation works, and guild-supported trade networks.\n• Social & Cultural Resilience: Regional communities preserved local traditions while adapting to new political and economic challenges.\n• Global Linkages: Indian textiles, spices, and scientific ideas connected the subcontinent across Indian Ocean and Silk Route networks."
+        };
+      }
+      if (textBlob.includes("earth's surface") || textBlob.includes("atmosphere") || textBlob.includes("oceans") || textBlob.includes("life on earth")) {
+        return {
+          aiHint: "Distinguish between internal (endogenic) earth forces and external (exogenic) agents like rivers, wind, and ocean currents, and trace how they shape climate and biodiversity.",
+          keyTerms: "Endogenic & Exogenic Forces, Atmospheric Circulation, Marine Ecosystems, Biosphere Balance",
+          aiDraftAnswer: "• Dynamic Earth Systems: Landforms evolve continuously through tectonic uplift and erosion by rivers, glaciers, and winds.\n• Climate & Ocean Interaction: Latitude, altitude, pressure belts, and ocean currents regulate temperature and monsoon rainfall.\n• Interdependence of Life: Healthy soils, forests, and oceans sustain biodiversity and human livelihoods."
+        };
+      }
+      if (textBlob.includes("democracy") || textBlob.includes("elections") || textBlob.includes("authority") || textBlob.includes("power-sharing") || textBlob.includes("federalism")) {
+        return {
+          aiHint: "Connect your answer to core constitutional principles: citizen consent, free and fair electoral competition, separation of powers, and accountable authority.",
+          keyTerms: "Legitimate Authority, Universal Adult Franchise, Constitutional Accountability, Rule of Law",
+          aiDraftAnswer: "• Consent of the Governed: Democratic authority derives legitimacy from free, periodic elections and constitutional rules.\n• Checks and Balances: Institutional separation of powers prevents arbitrary rule and protects minority and citizen rights.\n• Active Citizenship: Informed participation and accountable governance ensure stability and social justice."
+        };
+      }
+      if (textBlob.includes("price puzzle") || textBlob.includes("building blocks") || textBlob.includes("startups") || textBlob.includes("finances") || textBlob.includes("money") || textBlob.includes("credit")) {
+        return {
+          aiHint: "Apply the market interaction rule from Class IX Economics (Part 1 & 2): trace how buyers' demand, sellers' supply, entrepreneurial innovation, or formal financial planning affect outcomes.",
+          keyTerms: "Demand & Supply Equilibrium, Opportunity Cost, Entrepreneurial Innovation, Financial Literacy",
+          aiDraftAnswer: "• Market Forces: Prices respond to changes in consumer demand and producer supply, moving toward an equilibrium where plans match.\n• Value Creation: Entrepreneurs identify unmet needs, organize resources, and manage risk to build sustainable startups.\n• Smart Financial Choices: Budgeting, formal savings, and understanding interest rates protect households from debt traps."
+        };
+      }
+
+      return {
+        aiHint: `Re-read the main NCERT sub-heading under ${chapter}. Connect your initial idea ("${studentAttempt.slice(0, 60)}") with two concrete textbook causes or examples.`,
+        keyTerms: `${subject} Core Concept, NCERT Evidence, Cause & Impact, CBSE Board Structure`,
+        aiDraftAnswer: `• Conceptual Definition (${chapter}): State the core NCERT principle or historical/geographical phenomenon clearly.\n• Supporting Textbook Evidence: Elaborate on "${question.slice(0, 65)}" using accurate NCERT terms, dates, or regional examples.\n• Board-Ready Conclusion: Summarize the significance in 1 crisp sentence aligned with the ${questionType} rubric.`
+      };
+    }
+
+    // 5B. Teacher AI Co-Pilot Answer Refiner (Polish or Simplify)
+    async function refineAnswerWithAI(mode, doubtObj) {
+      const instruction =
+        mode === "polish"
+          ? "Rewrite the given draft answer into a crisp, high-scoring CBSE board marking-scheme format with bold-style bullet points, exact NCERT keywords, and a 1-line concluding takeaway. Return plain text only."
+          : "Rewrite the given draft answer in simple, easy-to-remember Class IX/X language using short sentences and an everyday example so a struggling student can grasp it quickly. Return plain text only.";
+
+      const liveRefined = await callGeminiAPI(
+        `Class: ${doubtObj.studentClass}\nChapter: ${doubtObj.chapter}\nQuestion: ${doubtObj.question}\nCurrent Draft:\n${doubtObj.aiDraftAnswer}`,
+        instruction
+      );
+      if (liveRefined) return liveRefined.trim();
+
+      if (mode === "polish") {
+        return `• [CBSE Marking Scheme — ${doubtObj.questionType}]\n${doubtObj.aiDraftAnswer}\n• Key Exam Takeaway: Highlight NCERT terms (${doubtObj.keyTerms || "Core Concept, Cause, Impact"}) for full marks.`;
+      } else {
+        const simplifiedLines = doubtObj.aiDraftAnswer
+          .split("\n")
+          .map((line) => line.replace(/^•\s*[^:]+:\s*/, "• Simple Point: "))
+          .join("\n");
+        return `Easy Revision Summary (${doubtObj.chapter}):\n${simplifiedLines}\n• Memory Tip: Link this concept to one real-life example from your NCERT textbook.`;
+      }
+    }
+
+    // 5C. AI Competency Quiz + Case-Based Generator
+    async function generateChapterQuiz(cls, subj, chap) {
+      const sysPrompt = `You are a CBSE 2026-27 Social Science exam setter. Generate 3 Competency MCQs (including 1 Assertion-Reason) and 1 short Case-Based question for ${cls} ${subj} — ${chap}.
+Return ONLY valid JSON matching this exact schema:
+{
+  "mcqs": [
+    {"q": "...", "options": ["A", "B", "C", "D"], "answerIndex": 0, "explanation": "..."}
+  ],
+  "caseStudy": {
+    "passage": "...",
+    "question": "...",
+    "modelAnswer": "..."
+  }
+}`;
+      const raw = await callGeminiAPI(`Generate CBSE competency assessment for ${cls} - ${chap}`, sysPrompt);
+      if (raw) {
+        try {
+          const cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+          const parsed = JSON.parse(cleaned);
+          if (Array.isArray(parsed.mcqs) && parsed.mcqs.length >= 2 && parsed.caseStudy) {
+            return parsed;
+          }
+        } catch {}
+      }
+
+      // Smart Built-In 2026-27 Competency Quiz Bank
+      return {
+        mcqs: [
+          {
+            q: `[Competency — ${chap}] Which analytical approach best reflects the NCERT 2026–27 framework when studying "${chap}"?`,
+            options: [
+              "Memorizing isolated dates without understanding cause and impact",
+              "Connecting conceptual principles with real-world evidence, spatial context, and citizen impact",
+              "Ignoring primary textbook sources and diagrams",
+              "Studying political events separately from economic livelihoods"
+            ],
+            answerIndex: 1,
+            explanation: `NCF-SE 2023 and NCERT (${chap}) emphasize conceptual understanding, evidence-based reasoning, and real-life connections.`
+          },
+          {
+            q: `[Assertion–Reason — ${cls} ${subj}] Assertion (A): Active inquiry and source analysis improve board exam answers in ${subj}. Reason (R): CBSE competency questions test application of NCERT concepts rather than rote recall.`,
+            options: [
+              "Both A and R are true, and R is the correct explanation of A",
+              "Both A and R are true, but R is NOT the correct explanation of A",
+              "A is true, but R is false",
+              "A is false, but R is true"
+            ],
+            answerIndex: 0,
+            explanation: "Both statements are correct, and the shift toward competency-based CBSE questions directly explains why conceptual inquiry is essential."
+          },
+          {
+            q: `[Application — ${chap}] When writing a 3-mark CBSE answer from "${chap}", what structure maximizes full credit?`,
+            options: [
+              "One long unpunctuated paragraph without textbook terminology",
+              "Three distinct, well-explained bullet points featuring accurate NCERT keywords",
+              "Only a one-word answer without explanation",
+              "Listing unrelated chapters from previous classes"
+            ],
+            answerIndex: 1,
+            explanation: "CBSE marking schemes award 1 mark per distinct, well-substantiated point backed by NCERT terminology."
+          }
+        ],
+        caseStudy: {
+          passage: `Source Extract (${cls} • ${chap}): In Social Science, scholars examine how human communities interact with their environment, organize governance, and make economic choices under scarcity. Every policy or historical transition produces both immediate consequences and long-term structural changes for different sections of society.`,
+          question: `Based on the extract and your study of "${chap}", explain two ways a student can analyze a socio-economic or historical event systematically. (2 Marks)`,
+          modelAnswer: "1. Identify Root Causes & Context: Examine the geographical, historical, or economic conditions that triggered the event.\n2. Evaluate Multi-Group Impact: Assess how the outcome affected different social groups, governance institutions, and long-term sustainability."
+        }
+      };
+    }
+
+    // =========================================================
+    // 6. UI HELPERS & NAVIGATION
+    // =========================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-[#059669] text-white border-emerald-700",
+        warning: "bg-[#d97706] text-white border-amber-700",
+        info: "bg-[#1e3a8a] text-white border-blue-950"
+      };
+      toast.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border transition-opacity duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".workspace-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`panel-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+        const isThis = btn.getAttribute("data-tab") === tabName;
+        const isLab = btn.getAttribute("data-tab") === "ai-study-lab";
+        btn.className = isThis
+          ? "main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#1e3a8a] shadow-xs whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer"
+          : `main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold ${isLab ? "text-amber-200" : "text-blue-100"} hover:text-white whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer`;
+      });
+    }
+
+    document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    function syncSyllabusDropdowns(classSelectId, subjectSelectId, chapterSelectId) {
+      const cls = document.getElementById(classSelectId).value;
+      const subSelect = document.getElementById(subjectSelectId);
+      const chapSelect = document.getElementById(chapterSelectId);
+
+      const availableSubjects = Object.keys(NCERT_CHAPTERS[cls] || {});
+      const prevSub = subSelect.value;
+      subSelect.innerHTML = availableSubjects
+        .map((s) => `<option value="${escapeHTML(s)}">${s === "Foundation" ? "Foundation (Theme 1)" : escapeHTML(s)}</option>`)
+        .join("");
+
+      if (availableSubjects.includes(prevSub)) {
+        subSelect.value = prevSub;
+      }
+
+      const activeSub = subSelect.value;
+      const chapters = NCERT_CHAPTERS[cls]?.[activeSub] || [];
+      chapSelect.innerHTML = chapters
+        .map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`)
+        .join("");
+    }
+
+    document.getElementById("form-class").addEventListener("change", () =>
+      syncSyllabusDropdowns("form-class", "form-subject", "form-chapter")
+    );
+    document.getElementById("form-subject").addEventListener("change", () =>
+      syncSyllabusDropdowns("form-class", "form-subject", "form-chapter")
+    );
+
+    document.getElementById("lab-class").addEventListener("change", () =>
+      syncSyllabusDropdowns("lab-class", "lab-subject", "lab-chapter")
+    );
+    document.getElementById("lab-subject").addEventListener("change", () =>
+      syncSyllabusDropdowns("lab-class", "lab-subject", "lab-chapter")
+    );
+
+    // =========================================================
+    // 7. REGISTRATION & 1-CLICK DEMO ROLE SWITCHING
+    // =========================================================
+    function openAuthModal(defaultTab = "student") {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchAuthModalTab(defaultTab);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAuthModalTab(role) {
+      const sBtn = document.getElementById("tab-btn-student-reg");
+      const tBtn = document.getElementById("tab-btn-teacher-reg");
+      const sForm = document.getElementById("student-reg-form");
+      const tForm = document.getElementById("teacher-reg-form");
+
+      if (role === "teacher") {
+        tBtn.className = "py-2.5 px-4 rounded-lg text-sm font-bold bg-[#059669] text-white shadow-xs transition cursor-pointer";
+        sBtn.className = "py-2.5 px-4 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        tForm.classList.remove("hidden");
+        sForm.classList.add("hidden");
+      } else {
+        sBtn.className = "py-2.5 px-4 rounded-lg text-sm font-bold bg-[#1e3a8a] text-white shadow-xs transition cursor-pointer";
+        tBtn.className = "py-2.5 px-4 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        sForm.classList.remove("hidden");
+        tForm.classList.add("hidden");
+      }
+    }
+
+    function activateDemoStudent() {
+      activeUser = {
+        name: "Ananya Verma",
+        role: "Student",
+        studentClass: "Class IX",
+        rollSection: "Sec-A, Roll 07",
+        preferredTeacher: "Manoj Kumar Sharma",
+        subjects: ["Foundation", "History", "Geography", "Political Science", "Economics"]
+      };
+      saveLocalState();
+      syncActiveUserUI();
+      closeAuthModal();
+      switchTab("student-portal");
+      showToast("Active Role: Demo Student — Ananya Verma (Class IX-A)", "success");
+    }
+
+    function activateDemoTeacher() {
+      activeUser = {
+        name: "Manoj Kumar Sharma",
+        role: "Teacher",
+        school: "Teacher, DAV Public School, Manpur",
+        status: "Online - Available for Live Doubt",
+        subjects: ["Foundation", "History", "Geography", "Political Science", "Economics"]
+      };
+      saveLocalState();
+      syncActiveUserUI();
+      closeAuthModal();
+      switchTab("teacher-desk");
+      showToast("Active Role: Teacher — Manoj Kumar Sharma", "success");
+    }
+
+    document.getElementById("open-auth-desktop").addEventListener("click", () => openAuthModal("student"));
+    document.getElementById("open-auth-mobile").addEventListener("click", () => openAuthModal("student"));
+    document.getElementById("add-colleague-btn").addEventListener("click", () => openAuthModal("teacher"));
+    document.getElementById("close-auth-modal").addEventListener("click", closeAuthModal);
+    document.getElementById("tab-btn-student-reg").addEventListener("click", () => switchAuthModalTab("student"));
+    document.getElementById("tab-btn-teacher-reg").addEventListener("click", () => switchAuthModalTab("teacher"));
+
+    document.getElementById("modal-demo-student").addEventListener("click", activateDemoStudent);
+    document.getElementById("modal-demo-teacher").addEventListener("click", activateDemoTeacher);
+    document.getElementById("quick-switch-student").addEventListener("click", activateDemoStudent);
+    document.getElementById("quick-switch-teacher").addEventListener("click", activateDemoTeacher);
+
+    document.getElementById("student-reg-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subjects = Array.from(document.querySelectorAll('input[name="stu-sub"]:checked')).map((el) => el.value);
+      activeUser = {
+        name: document.getElementById("stu-reg-name").value.trim(),
+        role: "Student",
+        studentClass: document.getElementById("stu-reg-class").value,
+        rollSection: document.getElementById("stu-reg-roll").value.trim(),
+        preferredTeacher: document.getElementById("stu-reg-teacher").value,
+        subjects: subjects.length ? subjects : ["History", "Geography", "Political Science", "Economics"]
+      };
+
+      saveLocalState();
+      if (isCloudMode && db) {
+        try {
+          await addDoc(collection(db, "artifacts", cloudAppId, "public", "data", "users"), {
+            ...activeUser,
+            createdAt: Date.now()
+          });
+        } catch {}
+      }
+
+      syncActiveUserUI();
+      closeAuthModal();
+      switchTab("student-portal");
+      showToast(`Registered Student: ${activeUser.name} (${activeUser.studentClass})!`, "success");
+    });
+
+    document.getElementById("teacher-reg-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subjects = Array.from(document.querySelectorAll('input[name="tch-sub"]:checked')).map((el) => el.value);
+      const classes = Array.from(document.querySelectorAll('input[name="tch-cls"]:checked')).map((el) => el.value);
+      const tName = document.getElementById("tch-reg-name").value.trim();
+      const tSchool = document.getElementById("tch-reg-school").value.trim();
+      const tStatus = document.getElementById("tch-reg-status").value;
+      const tId = tName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+      const teacherObj = {
+        id: tId,
+        name: tName,
+        school: tSchool,
+        status: tStatus,
+        subjects: subjects.length ? subjects : ["Foundation", "History", "Geography", "Political Science", "Economics"],
+        classes: classes.length ? classes : ["Class IX", "Class X"]
+      };
+
+      const existingIdx = teachers.findIndex((t) => t.id === tId || t.name.toLowerCase() === tName.toLowerCase());
+      if (existingIdx >= 0) {
+        teachers[existingIdx] = { ...teachers[existingIdx], ...teacherObj };
+      } else {
+        teachers.push(teacherObj);
+      }
+
+      activeUser = { ...teacherObj, role: "Teacher" };
+      saveLocalState();
+
+      if (isCloudMode && db) {
+        try {
+          await setDoc(doc(db, "artifacts", cloudAppId, "public", "data", "teachers", tId), teacherObj, { merge: true });
+        } catch {}
+      }
+
+      syncActiveUserUI();
+      renderAllViews();
+      closeAuthModal();
+      switchTab("teacher-desk");
+      showToast(`Registered Faculty: ${tName}!`, "success");
+    });
+
+    function syncActiveUserUI() {
+      document.getElementById("header-active-name").textContent =
+        activeUser.role === "Student" && activeUser.rollSection
+          ? `${activeUser.name} (${activeUser.rollSection})`
+          : activeUser.name;
+      document.getElementById("header-active-role").textContent =
+        activeUser.role === "Teacher"
+          ? `${activeUser.school || "Faculty • DAV Public School, Manpur"}`
+          : `Student • ${activeUser.studentClass || "Class IX"} (2026–27)`;
+
+      const qsStu = document.getElementById("quick-switch-student");
+      const qsTch = document.getElementById("quick-switch-teacher");
+      if (activeUser.role === "Teacher") {
+        qsTch.className = "px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-white transition cursor-pointer";
+        qsStu.className = "px-2 py-1 rounded-lg text-[11px] font-bold text-blue-100 hover:text-white transition cursor-pointer";
+      } else {
+        qsStu.className = "px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-[#1e3a8a] transition cursor-pointer";
+        qsTch.className = "px-2 py-1 rounded-lg text-[11px] font-bold text-blue-100 hover:text-white transition cursor-pointer";
+      }
+
+      if (activeUser.role === "Student" && activeUser.studentClass) {
+        document.getElementById("form-class").value = activeUser.studentClass;
+        syncSyllabusDropdowns("form-class", "form-subject", "form-chapter");
+      }
+      if (activeUser.preferredTeacher) {
+        const tSel = document.getElementById("form-teacher");
+        if (Array.from(tSel.options).some((o) => o.value === activeUser.preferredTeacher)) {
+          tSel.value = activeUser.preferredTeacher;
+        }
+      }
+    }
+
+    // =========================================================
+    // 8. AI & CLOUD SETTINGS MODAL LOGIC
+    // =========================================================
+    function openSettingsModal() {
+      const saved = JSON.parse(localStorage.getItem(LS_KEYS.CLOUD_CFG) || "null") || {};
+      document.getElementById("cfg-gemini-key").value = saved.geminiKey || "";
+      document.getElementById("cfg-api-key").value = saved.apiKey || "";
+      document.getElementById("cfg-auth-domain").value = saved.authDomain || "";
+      document.getElementById("cfg-project-id").value = saved.projectId || "";
+      document.getElementById("cfg-app-id").value = saved.appId || "";
+
+      const modal = document.getElementById("settings-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById("settings-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("open-settings-desktop").addEventListener("click", openSettingsModal);
+    document.getElementById("open-settings-mobile").addEventListener("click", openSettingsModal);
+    document.getElementById("close-settings-modal").addEventListener("click", closeSettingsModal);
+
+    document.getElementById("parse-snippet-btn").addEventListener("click", () => {
+      const raw = document.getElementById("cfg-raw-snippet").value;
+      const extract = (key) => {
+        const m = raw.match(new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`));
+        return m ? m[1] : "";
+      };
+      const apiKey = extract("apiKey");
+      const authDomain = extract("authDomain");
+      const projectId = extract("projectId");
+      const appId = extract("appId");
+
+      if (apiKey) document.getElementById("cfg-api-key").value = apiKey;
+      if (authDomain) document.getElementById("cfg-auth-domain").value = authDomain;
+      if (projectId) document.getElementById("cfg-project-id").value = projectId;
+      if (appId) document.getElementById("cfg-app-id").value = appId;
+
+      if (apiKey || projectId) {
+        showToast("Extracted Firebase credentials from snippet!", "success");
+      } else {
+        showToast("Could not detect Firebase keys in pasted text.", "warning");
+      }
+    });
+
+    document.getElementById("cloud-settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cfg = {
+        geminiKey: document.getElementById("cfg-gemini-key").value.trim(),
+        apiKey: document.getElementById("cfg-api-key").value.trim(),
+        authDomain: document.getElementById("cfg-auth-domain").value.trim(),
+        projectId: document.getElementById("cfg-project-id").value.trim(),
+        appId: document.getElementById("cfg-app-id").value.trim()
+      };
+      localStorage.setItem(LS_KEYS.CLOUD_CFG, JSON.stringify(cfg));
+      closeSettingsModal();
+      updateAIEngineBadge();
+      if (cfg.apiKey && cfg.projectId) {
+        await tryConnectCloudSync();
+      } else {
+        showToast(cfg.geminiKey ? "Live Gemini API Key saved!" : "Settings saved in Local + AI Mode.", "success");
+      }
+    });
+
+    document.getElementById("reset-local-mode-btn").addEventListener("click", () => {
+      localStorage.removeItem(LS_KEYS.CLOUD_CFG);
+      fallbackToLocalMode("Reset to Built-In NCERT AI & Local Mode.");
+      updateAIEngineBadge();
+      closeSettingsModal();
+    });
+
+    // =========================================================
+    // 9. STUDENT DOUBT SUBMISSION & SOCRATIC FEED RENDERING
+    // =========================================================
+    document.getElementById("doubt-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-doubt-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>✨ Generating Socratic NCERT Hint...</span>`;
+
+      const newDoubt = {
+        id: "doubt-" + Date.now(),
+        studentName:
+          activeUser.role === "Student"
+            ? `${activeUser.name} (${activeUser.studentClass}${activeUser.rollSection ? " - " + activeUser.rollSection : ""})`
+            : `${activeUser.name} (Faculty Inquiry)`,
+        studentClass: document.getElementById("form-class").value,
+        subject: document.getElementById("form-subject").value,
+        chapter: document.getElementById("form-chapter").value,
+        questionType: document.getElementById("form-qtype").value,
+        targetTeacher: document.getElementById("form-teacher").value,
+        question: document.getElementById("form-question").value.trim(),
+        studentAttempt: document.getElementById("form-attempt").value.trim(),
+        diagramNote: document.getElementById("form-diagram").value.trim(),
+        teacherRemark: "",
+        status: "Needs Verification",
+        verifiedBy: "",
+        createdAt: Date.now()
+      };
+
+      const aiResult = await generatePedagogicalResponse(newDoubt);
+      newDoubt.aiHint = aiResult.aiHint;
+      newDoubt.keyTerms = aiResult.keyTerms;
+      newDoubt.aiDraftAnswer = aiResult.aiDraftAnswer;
+
+      doubts.unshift(newDoubt);
+      saveLocalState();
+
+      if (isCloudMode && db) {
+        try {
+          await setDoc(doc(db, "artifacts", cloudAppId, "public", "data", "doubts", newDoubt.id), newDoubt);
+        } catch {}
+      }
+
+      document.getElementById("form-question").value = "";
+      document.getElementById("form-attempt").value = "";
+      document.getElementById("form-diagram").value = "";
+      btn.disabled = false;
+      btn.innerHTML = `<span>✨ Ask AI & Submit to Teacher</span>`;
+
+      renderAllViews();
+      showToast("Socratic NCERT Hint generated & queued for Teacher Verification!", "success");
+    });
+
+    function renderStudentFeed() {
+      const subj = document.getElementById("student-filter-subject").value;
+      const cls = document.getElementById("student-filter-class").value;
+
+      const list = doubts.filter((d) => {
+        const mSubj = subj === "All" || d.subject === subj;
+        const mCls = cls === "All" || d.studentClass === cls;
+        return mSubj && mCls;
+      });
+
+      const container = document.getElementById("student-feed-container");
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No doubts match your filter yet. Submit one on the left!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((d) => {
+        const verified = d.status === "Teacher Verified";
+        const termsList = (d.keyTerms || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        return `
+          <article class="bg-white rounded-2xl border ${verified ? "border-emerald-200" : "border-slate-200"} shadow-xs p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white">${escapeHTML(d.studentClass)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1e3a8a] border border-blue-200">${escapeHTML(d.subject)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">${escapeHTML(d.chapter)}</span>
+              </div>
+              ${
+                verified
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#059669] border border-emerald-200">✓ Teacher Verified (${escapeHTML(d.verifiedBy || "Manoj Kumar Sharma")})</span>`
+                  : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-[#d97706] border border-amber-200">AI Hint Ready • Assigned to ${escapeHTML(d.targetTeacher)}</span>`
+              }
+            </div>
+
+            <div>
+              <p class="text-[11px] text-slate-500 mb-0.5">Asked by <strong>${escapeHTML(d.studentName)}</strong> • ${escapeHTML(d.questionType)}</p>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHTML(d.question)}</h3>
+              ${d.diagramNote ? `<p class="text-[11px] text-indigo-700 font-medium mt-1">📎 Figure/Diagram Note: ${escapeHTML(d.diagramNote)}</p>` : ""}
+            </div>
+
+            <!-- Socratic Hint Box -->
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-2">
+              <p class="text-xs font-extrabold text-[#d97706]">Step 1 • Socratic NCERT Hint (Read & Think First):</p>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHTML(d.aiHint)}</p>
+              ${
+                termsList.length
+                  ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span class="text-[11px] font-bold text-slate-600">NCERT Key Terms:</span>
+                      ${termsList.map((kt) => `<span class="px-2 py-0.5 rounded-md bg-white border border-amber-200 text-[11px] font-semibold text-slate-700">${escapeHTML(kt)}</span>`).join("")}
+                    </div>`
+                  : ""
+              }
+            </div>
+
+            <!-- Collapsible Full Draft Answer -->
+            <div>
+              <button type="button" data-toggle-answer="${d.id}" class="text-xs font-bold text-[#1e3a8a] hover:underline flex items-center gap-1 cursor-pointer">
+                <span>Step 2 • Reveal Full Draft Board-Ready Answer (${verified ? "Teacher Verified" : "AI Draft"}) ▼</span>
+              </button>
+              <div id="answer-box-${d.id}" class="hidden mt-2 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHTML(d.aiDraftAnswer)}</div>
+            </div>
+
+            ${
+              d.teacherRemark
+                ? `<div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5">
+                     <p class="text-xs font-extrabold text-[#059669] mb-1">Teacher's Personal Remark (${escapeHTML(d.verifiedBy || "Manoj Kumar Sharma")}):</p>
+                     <p class="text-xs sm:text-sm text-slate-800">${escapeHTML(d.teacherRemark)}</p>
+                   </div>`
+                : ""
+            }
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("student-feed-container").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-answer]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-toggle-answer");
+      document.getElementById(`answer-box-${id}`).classList.toggle("hidden");
+    });
+
+    // =========================================================
+    // 10. AI STUDY LAB (COMPETENCY QUIZ & CASE GENERATOR)
+    // =========================================================
+    document.getElementById("generate-quiz-btn").addEventListener("click", async () => {
+      const cls = document.getElementById("lab-class").value;
+      const subj = document.getElementById("lab-subject").value;
+      const chap = document.getElementById("lab-chapter").value;
+      const btn = document.getElementById("generate-quiz-btn");
+
+      btn.disabled = true;
+      btn.textContent = "✨ Generating Questions...";
+
+      const quizData = await generateChapterQuiz(cls, subj, chap);
+      btn.disabled = false;
+      btn.textContent = "✨ Generate 3 MCQs + 1 Case";
+
+      const workspace = document.getElementById("quiz-workspace");
+      workspace.innerHTML = `
+        <div class="bg-indigo-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">${escapeHTML(cls)} • ${escapeHTML(subj)}</span>
+            <h3 class="text-base sm:text-lg font-extrabold">${escapeHTML(chap)}</h3>
+          </div>
+          <span class="text-xs font-semibold text-indigo-200">Click any option below to check your answer immediately</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          ${quizData.mcqs
+            .map(
+              (item, qIdx) => `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3" data-mcq-card="${qIdx}" data-correct="${item.answerIndex}">
+              <p class="text-sm font-bold text-slate-900">Q${qIdx + 1}. ${escapeHTML(item.q)}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${item.options
+                  .map(
+                    (opt, oIdx) => `
+                  <button type="button" data-mcq-opt="${oIdx}" class="mcq-option-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-medium text-slate-800 transition cursor-pointer">
+                    <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${escapeHTML(opt)}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+              <div id="mcq-feedback-${qIdx}" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-xs p-5 space-y-3">
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-[#d97706] text-xs font-extrabold">Case-Based Competency Question</span>
+          <p class="text-xs sm:text-sm text-slate-700 bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 leading-relaxed">${escapeHTML(quizData.caseStudy.passage)}</p>
+          <p class="text-sm font-bold text-slate-900">${escapeHTML(quizData.caseStudy.question)}</p>
+          <button type="button" id="toggle-case-model-ans" class="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer">
+            Reveal CBSE Marking-Scheme Model Answer ▼
+          </button>
+          <div id="case-model-ans-box" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHTML(quizData.caseStudy.modelAnswer)}</div>
+        </div>
+      `;
+
+      showToast("Generated CBSE Competency Quiz & Case Study!", "success");
+    });
+
+    document.getElementById("quiz-workspace").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".mcq-option-btn");
+      if (optBtn) {
+        const card = optBtn.closest("[data-mcq-card]");
+        const qIdx = card.getAttribute("data-mcq-card");
+        const correctIdx = Number(card.getAttribute("data-correct"));
+        const chosenIdx = Number(optBtn.getAttribute("data-mcq-opt"));
+        const fb = document.getElementById(`mcq-feedback-${qIdx}`);
+
+        card.querySelectorAll(".mcq-option-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === correctIdx) {
+            b.className = "mcq-option-btn text-left p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900";
+          } else if (idx === chosenIdx) {
+            b.className = "mcq-option-btn text-left p-3 rounded-xl border border-rose-400 bg-rose-50 text-xs sm:text-sm font-bold text-rose-900";
+          }
+        });
+
+        fb.classList.remove("hidden");
+        if (chosenIdx === correctIdx) {
+          fb.className = "rounded-xl p-3 text-xs font-semibold bg-emerald-50 text-[#059669] border border-emerald-200";
+          fb.textContent = "✓ Correct! Well reasoned using NCERT principles.";
+        } else {
+          fb.className = "rounded-xl p-3 text-xs font-semibold bg-amber-50 text-[#d97706] border border-amber-200";
+          fb.textContent = `Not quite — the correct option is ${String.fromCharCode(65 + correctIdx)}. Review the highlighted point above.`;
+        }
+      }
+
+      if (e.target.id === "toggle-case-model-ans") {
+        document.getElementById("case-model-ans-box").classList.toggle("hidden");
+      }
+    });
+
+    // =========================================================
+    // 11. FACULTY DIRECTORY & TEACHER DESK WITH AI CO-PILOT
+    // =========================================================
+    function renderFacultyDirectory() {
+      const grid = document.getElementById("faculty-grid");
+      grid.innerHTML = teachers.map((t) => {
+        const status = t.status || "Online - Available for Live Doubt";
+        const isOnline = status.startsWith("Online");
+        const isBusy = status === "Busy";
+        const pillClass = isOnline
+          ? "bg-emerald-50 text-[#059669] border-emerald-200"
+          : isBusy
+            ? "bg-amber-50 text-[#d97706] border-amber-200"
+            : "bg-slate-100 text-slate-600 border-slate-300";
+        const dotClass = isOnline ? "bg-[#059669]" : isBusy ? "bg-[#d97706]" : "bg-slate-400";
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">${escapeHTML(t.name)}</h3>
+                  <p class="text-xs font-medium text-slate-500">${escapeHTML(t.school)}</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${pillClass}">
+                  <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+                  ${escapeHTML(status.split(" - ")[0])}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${(t.subjects || []).map((s) => `<span class="px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#1e3a8a] border border-blue-200 text-xs font-semibold">${escapeHTML(s)}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
+              <button type="button" data-assign-teacher="${escapeHTML(t.name)}" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1e3a8a] text-xs font-bold transition cursor-pointer">
+                Ask Doubt
+              </button>
+              <button type="button" data-enter-live="${escapeHTML(t.name)}" class="py-2 px-3 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Join Live Room
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const opts = teachers.map((t) => `<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`).join("");
+      document.getElementById("form-teacher").innerHTML = opts;
+      document.getElementById("stu-reg-teacher").innerHTML = opts;
+    }
+
+    document.getElementById("faculty-grid").addEventListener("click", (e) => {
+      const askBtn = e.target.closest("[data-assign-teacher]");
+      const liveBtn = e.target.closest("[data-enter-live]");
+      if (askBtn) {
+        const name = askBtn.getAttribute("data-assign-teacher");
+        document.getElementById("form-teacher").value = name;
+        switchTab("student-portal");
+        document.getElementById("form-question").focus();
+        showToast(`Assigned ${name} to your doubt form.`, "info");
+      }
+      if (liveBtn) {
+        switchTab("live-room");
+        showToast(`Entered Live Doubt Room with ${liveBtn.getAttribute("data-enter-live")}.`, "success");
+      }
+    });
+
+    function renderTeacherDesk() {
+      const pendingCount = doubts.filter((d) => d.status !== "Teacher Verified").length;
+      const verifiedCount = doubts.filter((d) => d.status === "Teacher Verified").length;
+
+      document.getElementById("stat-total").textContent = doubts.length;
+      document.getElementById("stat-pending").textContent = pendingCount;
+      document.getElementById("stat-verified").textContent = verifiedCount;
+      document.getElementById("nav-pending-count").textContent = pendingCount;
+
+      const filtered = doubts.filter((d) => {
+        if (deskFilter === "Pending") return d.status !== "Teacher Verified";
+        if (deskFilter === "Verified") return d.status === "Teacher Verified";
+        return true;
+      });
+
+      const container = document.getElementById("teacher-desk-list");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No doubts in this filter category.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((d) => {
+        const verified = d.status === "Teacher Verified";
+        return `
+          <div class="bg-white rounded-2xl border ${verified ? "border-emerald-200" : "border-amber-300"} shadow-xs p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white">${escapeHTML(d.studentClass)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1e3a8a]">${escapeHTML(d.subject)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">${escapeHTML(d.chapter)}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${verified ? "bg-emerald-50 text-[#059669]" : "bg-amber-50 text-[#d97706]"}">
+                ${verified ? `✓ Teacher Verified (${escapeHTML(d.verifiedBy || "Manoj Kumar Sharma")})` : "Needs Verification"}
+              </span>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-500">Student: <strong>${escapeHTML(d.studentName)}</strong> • Prior Attempt: <em>"${escapeHTML(d.studentAttempt)}"</em></p>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${escapeHTML(d.question)}</h3>
+            </div>
+
+            <!-- AI Co-Pilot Action Bar -->
+            <div class="flex flex-wrap items-center gap-2 bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5">
+              <span class="text-[11px] font-extrabold text-indigo-800 mr-1">🤖 Teacher AI Co-Pilot:</span>
+              <button type="button" data-ai-polish="${d.id}" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold transition cursor-pointer">
+                ✨ AI Polish to CBSE Marking Scheme
+              </button>
+              <button type="button" data-ai-simplify="${d.id}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition cursor-pointer">
+                ✨ Simplify for Weak Learner
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Edit Guiding NCERT Hint:</label>
+                <textarea id="edit-hint-${d.id}" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#d97706] focus:outline-none">${escapeHTML(d.aiHint)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Refine CBSE Board Answer:</label>
+                <textarea id="edit-ans-${d.id}" rows="4" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none">${escapeHTML(d.aiDraftAnswer)}</textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Teacher's Personal Remark / Board Exam Tip:</label>
+              <input id="edit-rem-${d.id}" type="text" value="${escapeHTML(d.teacherRemark || "")}" placeholder="e.g., Underline key NCERT dates and write in 3 bullet points..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:ring-2 focus:ring-[#059669] focus:outline-none" />
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" data-approve-id="${d.id}" class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                Approve & Mark Teacher Verified ✓
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("teacher-desk-list").addEventListener("click", async (e) => {
+      const polishBtn = e.target.closest("[data-ai-polish]");
+      const simplifyBtn = e.target.closest("[data-ai-simplify]");
+      const approveBtn = e.target.closest("[data-approve-id]");
+
+      if (polishBtn || simplifyBtn) {
+        const btn = polishBtn || simplifyBtn;
+        const mode = polishBtn ? "polish" : "simplify";
+        const id = btn.getAttribute(polishBtn ? "data-ai-polish" : "data-ai-simplify");
+        const doubtObj = doubts.find((d) => d.id === id);
+        if (!doubtObj) return;
+
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "✨ Refining...";
+
+        const currentText = document.getElementById(`edit-ans-${id}`).value;
+        const refined = await refineAnswerWithAI(mode, { ...doubtObj, aiDraftAnswer: currentText });
+        document.getElementById(`edit-ans-${id}`).value = refined;
+
+        btn.disabled = false;
+        btn.textContent = origLabel;
+        showToast(mode === "polish" ? "Polished to CBSE Marking Scheme!" : "Simplified for easy learner understanding!", "success");
+        return;
+      }
+
+      if (approveBtn) {
+        const id = approveBtn.getAttribute("data-approve-id");
+        const idx = doubts.findIndex((d) => d.id === id);
+        if (idx === -1) return;
+
+        const verifier = activeUser.role === "Teacher" ? activeUser.name : "Manoj Kumar Sharma";
+        doubts[idx] = {
+          ...doubts[idx],
+          aiHint: document.getElementById(`edit-hint-${id}`).value.trim(),
+          aiDraftAnswer: document.getElementById(`edit-ans-${id}`).value.trim(),
+          teacherRemark: document.getElementById(`edit-rem-${id}`).value.trim(),
+          status: "Teacher Verified",
+          verifiedBy: verifier
+        };
+
+        saveLocalState();
+        if (isCloudMode && db) {
+          try {
+            await updateDoc(doc(db, "artifacts", cloudAppId, "public", "data", "doubts", id), {
+              aiHint: doubts[idx].aiHint,
+              aiDraftAnswer: doubts[idx].aiDraftAnswer,
+              teacherRemark: doubts[idx].teacherRemark,
+              status: "Teacher Verified",
+              verifiedBy: verifier
+            });
+          } catch {}
+        }
+
+        renderAllViews();
+        showToast(`Verified by ${verifier} & published to Knowledge Archive!`, "success");
+      }
+    });
+
+    document.querySelectorAll(".desk-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        deskFilter = btn.getAttribute("data-desk-filter");
+        document.querySelectorAll(".desk-filter-btn").forEach((b) => {
+          b.className =
+            b === btn
+              ? "desk-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-[#1e3a8a] shadow-2xs cursor-pointer"
+              : "desk-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer";
+        });
+        renderTeacherDesk();
+      });
+    });
+
+    document.getElementById("desk-status-select").addEventListener("change", async (e) => {
+      const newStatus = e.target.value;
+      const targetName = activeUser.role === "Teacher" ? activeUser.name : "Manoj Kumar Sharma";
+      const idx = teachers.findIndex((t) => t.name === targetName);
+      if (idx >= 0) teachers[idx].status = newStatus;
+      saveLocalState();
+
+      if (isCloudMode && db && idx >= 0) {
+        try {
+          await setDoc(doc(db, "artifacts", cloudAppId, "public", "data", "teachers", teachers[idx].id), { status: newStatus }, { merge: true });
+        } catch {}
+      }
+
+      renderFacultyDirectory();
+      showToast(`Faculty status updated to: ${newStatus}`, "success");
+    });
+
+    // =========================================================
+    // 12. KNOWLEDGE ARCHIVE & LIVE DOUBT ROOM WITH AI CO-PILOT
+    // =========================================================
+    function renderArchive() {
+      const q = document.getElementById("archive-search").value.trim().toLowerCase();
+      const verified = doubts.filter((d) => {
+        if (d.status !== "Teacher Verified") return false;
+        if (!q) return true;
+        return (
+          d.question.toLowerCase().includes(q) ||
+          d.chapter.toLowerCase().includes(q) ||
+          d.subject.toLowerCase().includes(q) ||
+          d.aiDraftAnswer.toLowerCase().includes(q)
+        );
+      });
+
+      const grid = document.getElementById("archive-grid");
+      if (!verified.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No verified doubts match your search yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = verified.map((d) => `
+        <div class="bg-white rounded-2xl border border-emerald-200 shadow-xs p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white">${escapeHTML(d.studentClass)} • ${escapeHTML(d.subject)}</span>
+            <span class="text-xs font-bold text-[#059669]">✓ Verified</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500">${escapeHTML(d.chapter)}</p>
+          <h3 class="text-sm font-bold text-slate-900">${escapeHTML(d.question)}</h3>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-line border border-slate-200">${escapeHTML(d.aiDraftAnswer)}</div>
+          ${d.teacherRemark ? `<p class="text-xs font-semibold text-[#059669]">Teacher Tip: ${escapeHTML(d.teacherRemark)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderLiveMessages() {
+      const box = document.getElementById("live-chat-messages");
+      box.innerHTML = messages.map((m) => {
+        const isAI = m.senderRole === "NCERT AI Co-Pilot";
+        const isTeacher = m.senderRole === "Teacher";
+        const cardStyle = isAI
+          ? "bg-amber-50 border-amber-300"
+          : isTeacher
+            ? "bg-emerald-50 border-emerald-300"
+            : "bg-white border-slate-200";
+        const nameStyle = isAI ? "text-[#d97706]" : isTeacher ? "text-[#059669]" : "text-[#1e3a8a]";
+
+        return `
+          <div class="rounded-xl border p-3.5 shadow-2xs ${cardStyle}">
+            <p class="text-xs font-extrabold ${nameStyle} mb-1">${escapeHTML(m.senderName)} • ${escapeHTML(m.senderRole)}</p>
+            <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHTML(m.text)}</p>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById("live-chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("live-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const msgObj = {
+        id: "msg-" + Date.now(),
+        senderName: activeUser.rollSection ? `${activeUser.name} (${activeUser.rollSection})` : activeUser.name,
+        senderRole: activeUser.role,
+        text,
+        createdAt: Date.now()
+      };
+
+      messages.push(msgObj);
+      saveLocalState();
+      renderLiveMessages();
+
+      if (isCloudMode && db) {
+        try {
+          await setDoc(doc(db, "artifacts", cloudAppId, "public", "data", "live_messages", msgObj.id), msgObj);
+        } catch {}
+      }
+    });
+
+    document.getElementById("chat-ai-copilot-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("chat-ai-copilot-btn");
+      btn.disabled = true;
+      btn.textContent = "🤖 Thinking...";
+
+      const recentContext = messages
+        .slice(-4)
+        .map((m) => `${m.senderName}: ${m.text}`)
+        .join("\n");
+
+      const reply = await generatePedagogicalResponse({
+        studentClass: "Class IX & X",
+        subject: "Social Science (2026–27)",
+        chapter: "Live Room Discussion",
+        questionType: "3-Mark Short Answer",
+        question: recentContext || "How do History, Geography, Civics, and Economics connect in Theme 1?",
+        studentAttempt: "Live classroom discussion"
+      });
+
+      const aiMsg = {
+        id: "msg-ai-" + Date.now(),
+        senderName: "DAV NCERT AI Co-Pilot",
+        senderRole: "NCERT AI Co-Pilot",
+        text: `💡 Socratic Hint: ${reply.aiHint}\n\n📌 Key Points:\n${reply.aiDraftAnswer}`,
+        createdAt: Date.now()
+      };
+
+      messages.push(aiMsg);
+      saveLocalState();
+      renderLiveMessages();
+
+      if (isCloudMode && db) {
+        try {
+          await setDoc(doc(db, "artifacts", cloudAppId, "public", "data", "live_messages", aiMsg.id), aiMsg);
+        } catch {}
+      }
+
+      btn.disabled = false;
+      btn.textContent = "🤖 Ask AI Co-Pilot in Chat";
+    });
+
+    document.getElementById("save-whiteboard-btn").addEventListener("click", () => {
+      whiteboardText = document.getElementById("whiteboard-textarea").value;
+      saveLocalState();
+      showToast("Shared CBSE Revision Whiteboard updated!", "success");
+    });
+
+    // =========================================================
+    // 13. INITIAL BOOTSTRAP
+    // =========================================================
+    function renderAllViews() {
+      renderFacultyDirectory();
+      renderStudentFeed();
+      renderTeacherDesk();
+      renderArchive();
+      renderLiveMessages();
+      document.getElementById("whiteboard-textarea").value = whiteboardText;
+    }
+
+    document.getElementById("student-filter-subject").addEventListener("change", renderStudentFeed);
+    document.getElementById("student-filter-class").addEventListener("change", renderStudentFeed);
+    document.getElementById("archive-search").addEventListener("input", renderArchive);
+
+    syncSyllabusDropdowns("form-class", "form-subject", "form-chapter");
+    syncSyllabusDropdowns("lab-class", "lab-subject", "lab-chapter");
+    syncActiveUserUI();
+    renderAllViews();
+    tryConnectCloudSync();
+  </script>
+</body>
+</html>
